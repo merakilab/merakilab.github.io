@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meraki Lab</title>
+<meta name="description" content="A small AI lab in New Delhi that ran from 2020 to 2022. Five projects, one bird.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='100 130 600 600'%3E%3Cpath d='M262 330L118 186V330Z' fill='%238c9be0'/%3E%3Cpath d='M262 330H592A330 330 0 0 1 262 660Z' fill='%23122033'/%3E%3Cpath d='M402 330A95 95 0 0 1 592 330V338H402Z' fill='%23122033'/%3E%3Cpath d='M262 330H452A190 190 0 0 1 262 520Z' fill='%234fb3a9'/%3E%3Cpath d='M592 262L684 330H592Z' fill='%23f5b544'/%3E%3C/svg%3E">
+<meta property="og:title" content="Meraki Lab"><meta property="og:description" content="A small AI lab in New Delhi that ran from 2020 to 2022. Five projects, one bird."><meta property="og:url" content="https://merakilab.github.io/"><meta property="og:image" content="https://merakilab.github.io/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#122033;--cream:#fbf3e7;--teal:#4fb3a9;--sun:#f5b544;--peri:#aab5ee;--coral:#ee7f66}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 18px/1.55 Outfit,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+.in{max-width:1160px;margin:0 auto;padding:0 max(5vw,20px)}
+
+/* the bird */
+.top{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:32px;padding-block:36px}
+h1{font-size:clamp(58px,7.4vw,104px);line-height:.9;font-weight:650;letter-spacing:-.045em}
+.what{margin-top:24px;font-size:clamp(21px,1.9vw,25px);line-height:1.32;font-weight:500;max-width:32ch}
+.when{margin-top:16px;max-width:46ch}
+.hint{margin-top:24px;font-weight:600}
+.nest{position:relative;aspect-ratio:1.12}
+.bird{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bird g[data-p]{cursor:pointer;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.bird .hi{transform:var(--m)}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.tag{position:absolute;padding:9px 18px;border:0;border-radius:99px;background:var(--b);color:var(--c,var(--ink));font-size:18px;font-weight:600;line-height:1.25;cursor:pointer;white-space:nowrap;transition:transform .3s}
+.tag:hover,.tag.hi{transform:scale(1.08)}
+
+/* a piece fills the screen */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--b);color:var(--c);overflow:auto}
+dialog::backdrop{background:none}
+.pg{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1240px;margin:0 auto;padding:84px max(5vw,20px) 56px}
+.pg svg{display:block;width:100%;max-height:74svh}
+.pg h2{font-size:clamp(46px,6.4vw,88px);line-height:.95;font-weight:650;letter-spacing:-.04em}
+.pg .one{margin-top:14px;font-size:clamp(21px,2vw,26px);line-height:1.3;font-weight:500}
+.pg .tx{margin-top:22px;max-width:52ch;font-size:19px}
+.pg .st{margin-top:20px;font-weight:600}
+.bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.bt a,.bt button{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid currentColor;border-radius:99px;background:none;font-weight:600;text-decoration:none;cursor:pointer}
+.bt a:hover,.bt button:hover{background:var(--c);color:var(--b)}
+.x{position:fixed;right:max(2vw,14px);top:14px;z-index:2;width:50px;height:50px;border:0;border-radius:50%;background:var(--c);color:var(--b);font-size:30px;line-height:1;cursor:pointer}
+
+/* wins */
+.wins{background:var(--coral);padding:clamp(60px,8vw,110px) 0}
+h2.h{font-size:clamp(40px,5.4vw,72px);line-height:1;font-weight:650;letter-spacing:-.04em}
+.walk{list-style:none;margin:52px 0 0;padding:0;display:grid;gap:6px}
+.walk li{display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);align-items:center;gap:26px}
+.walk li>svg{width:74px;grid-column:2;grid-row:1;margin:auto;transform:rotate(168deg)}
+.walk div{grid-column:1;grid-row:1}
+.walk li:nth-child(even) div{grid-column:3;}.walk li:nth-child(even)>svg{transform:rotate(192deg)}
+.walk time{font-weight:600}.walk b{display:block;margin-top:2px;font-size:26px;line-height:1.15;font-weight:650;letter-spacing:-.015em}.walk span{display:block;margin-top:7px}.walk li>svg.ps{transform:none!important;width:70px}
+.next{background:var(--ink);color:var(--cream);padding:clamp(64px,9vw,130px) 0}
+.next .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
+.next p{margin-top:22px;font-size:21px;line-height:1.5;max-width:44ch}.next svg{width:100%}
+.next .bt a{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.f1{animation:hop 1.5s infinite}@keyframes hop{0%,100%{transform:none}50%{transform:translateY(-12px)}}
+footer{padding:44px 0}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+.fly{animation:fly 7s ease-in-out infinite alternate}@keyframes fly{from{transform:translateX(-90px)}to{transform:translateX(110px)}}
+.prop{transform-box:fill-box;transform-origin:center;animation:prop .25s linear infinite alternate}@keyframes prop{to{transform:scaleX(.35)}}
+.flag{animation:flag 2.4s infinite}@keyframes flag{50%{opacity:.25}}
+.dot{animation:eat 2.4s linear infinite}@keyframes eat{to{transform:translateX(-64px)}}
+.jaw{transform-origin:226px 214px;animation:jaw .6s infinite alternate ease-in-out}@keyframes jaw{to{transform:rotate(24deg)}}
+.sig{stroke-dasharray:100;animation:sig 3.6s ease-in-out infinite alternate}@keyframes sig{from{stroke-dashoffset:38}to{stroke-dashoffset:0}}
+.peck{transform-origin:400px 330px;animation:peck 1.6s infinite}@keyframes peck{0%,55%,100%{transform:none}70%{transform:translateX(-34px)}}
+@media(max-width:860px){
+.top{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:44px 56px;gap:34px}.what,.when{max-width:52ch}.hint{margin-top:22px}
+.tag{font-size:16px;padding:8px 14px}.tag[data-p="cyber"]{top:50%!important}.tag[data-p="scal"]{top:70%!important}.walk li>svg.ps{width:44px}
+.pg{grid-template-columns:minmax(0,1fr);align-content:start;padding-top:72px}.pg svg{max-height:38svh}
+.next .in{grid-template-columns:minmax(0,1fr)}
+.walk{gap:26px}.walk li,.walk li:nth-child(even){grid-template-columns:52px minmax(0,1fr);gap:16px}.walk li>svg{grid-column:1;width:48px}.walk div,.walk li:nth-child(even) div{grid-column:2}.walk b{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="in top">
+<div>
+<h1>Meraki Lab</h1>
+<p class="what">Meraki Lab was a small AI lab in New Delhi that looked for creative answers to technical problems.</p>
+<p class="when">I founded it in the summer of 2020 while I was still an engineering student. For two intense years we came up with ideas, found people to fund them and built them ourselves. We worked with computer vision, reinforcement learning, recommendation systems and connected devices. Some of those ideas went to the patent office, some became papers and one is still going.</p>
+<p class="hint">The bird is made of our projects. Pick a piece.</p>
+</div>
+<div class="nest" id="nest">
+<svg class="bird" viewBox="40 130 740 640" aria-hidden="true">
+<g><path d="M330 640V712M410 610V712M286 712H470" fill="none" stroke="#ee7f66" stroke-width="20"/></g>
+<g data-p="scal" style="--m:translate(16px,20px)"><path d="M262 330H592A330 330 0 0 1 262 660Z" fill="#122033"/></g>
+<g data-p="mind" style="--m:translate(8px,-30px)"><path d="M402 330A95 95 0 0 1 592 330V338H402Z" fill="#122033"/><circle class="eye" cx="520" cy="296" r="15" fill="#fbf3e7"/></g>
+<g data-p="pin" style="--m:translate(-30px,-30px)"><path d="M262 330L118 186V330Z" fill="#8c9be0"/></g>
+<g data-p="unclog" style="--m:translate(-34px,20px)"><path d="M262 330H452A190 190 0 0 1 262 520Z" fill="#4fb3a9"/></g>
+<g data-p="cyber" style="--m:translate(34px,0)"><path d="M592 262L684 330H592Z" fill="#f5b544"/></g>
+</svg>
+<button class="tag" data-p="pin" style="--b:#aab5ee;left:3%;top:36%">PINACC</button>
+<button class="tag" data-p="unclog" style="--b:#4fb3a9;left:3%;top:55%">UnClog</button>
+<button class="tag" data-p="mind" style="--b:#122033;--c:#fbf3e7;left:47%;top:2%">MindGame</button>
+<button class="tag" data-p="cyber" style="--b:#f5b544;right:0;top:36%">Cybernation</button>
+<button class="tag" data-p="scal" style="--b:#ee7f66;left:65%;top:66%">ScalNet7</button>
+</div>
+</header>
+
+<dialog id="d" aria-labelledby="dt"><button class="x" id="x" aria-label="Back to the bird">×</button><div class="pg"><div id="da" aria-hidden="true"></div><div><h2 id="dt"></h2><p class="one" id="do"></p><p class="tx" id="dx"></p><p class="st" id="ds"></p><div class="bt" id="db"></div></div></div></dialog>
+
+<section class="wins" id="wins"><div class="in"><h2 class="h">Where it took us</h2>
+<ol class="walk" id="walk"></ol></div></section>
+
+<section class="next"><div class="in"><div><h2 class="h">The story continues</h2>
+<p>In 2022 we moved away for grad school and our paths went in different directions. The funding dried up and most of the lab wound down with it.</p>
+<p>MindGame always deserved an ending. Back then it needed more time and money than we had. AI has changed how fast I can build, so I’m picking it back up as a passion project.</p>
+<div class="bt"><a href="https://harshitaachadha.github.io/">See what I’m building now</a></div></div>
+<svg viewBox="0 0 420 300" aria-hidden="true"><g class="f1"><path d="M120 110L52 42V110Z" fill="#8c9be0"/><path d="M120 110H276A156 156 0 0 1 120 266Z" fill="#fbf3e7"/><path d="M186 110A45 45 0 0 1 276 110V116H186Z" fill="#fbf3e7"/><path d="M120 110H210A90 90 0 0 1 120 200Z" fill="#4fb3a9"/><path d="M276 78L319 110H276Z" fill="#f5b544"/><circle cx="242" cy="94" r="7" fill="#122033"/></g><path d="M152 262V288M190 250V288" stroke="#ee7f66" stroke-width="9"/><path d="M20 292H400" stroke="#ee7f66" stroke-width="9"/></svg>
+</div></section>
+
+<footer><div class="in"><p>Meraki Lab, 2020 to 2022. Founded by <a href="https://harshitaachadha.github.io/">Harshita Chadha</a>, with <a href="https://www.linkedin.com/in/haarsh01/">Harsh Kaushik</a>.</p></div></footer>
+
+<script>
+const $=i=>document.getElementById(i);
+const G='https://github.com/harshitaachadha/';
+const art={
+scal:`<svg viewBox="0 0 480 420"><path class="sig" style="animation-delay:0.00s" d="M10 120L22 134L34 129L46 124L58 117L70 124L82 129L94 124L106 117L118 117L130 113L142 113L154 134L166 113L178 107L190 129L202 117L214 129" pathLength="100" fill="none" stroke="#122033" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path class="sig" style="animation-delay:-0.35s" d="M10 156L22 160L34 153L46 170L58 160L70 153L82 165L94 143L106 143L118 165L130 160L142 149L154 153L166 149L178 160L190 160L202 143L214 170" pathLength="100" fill="none" stroke="#122033" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path class="sig" style="animation-delay:-0.70s" d="M10 192L22 179L34 201L46 201L58 189L70 189L82 206L94 189L106 201L118 196L130 201L142 196L154 179L166 179L178 189L190 196L202 206L214 206" pathLength="100" fill="none" stroke="#122033" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path class="sig" style="animation-delay:-1.05s" d="M10 228L22 215L34 215L46 242L58 242L70 225L82 242L94 237L106 242L118 232L130 225L142 242L154 232L166 242L178 225L190 215L202 232L214 225" pathLength="100" fill="none" stroke="#122033" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path class="sig" style="animation-delay:-1.40s" d="M10 264L22 257L34 273L46 251L58 268L70 251L82 257L94 261L106 257L118 278L130 257L142 268L154 268L166 268L178 251L190 257L202 268L214 268" pathLength="100" fill="none" stroke="#122033" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path class="sig" style="animation-delay:-1.75s" d="M10 300L22 309L34 297L46 293L58 304L70 309L82 297L94 314L106 304L118 297L130 314L142 304L154 293L166 293L178 287L190 293L202 293L214 293" pathLength="100" fill="none" stroke="#122033" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="250" y="102" width="36.5" height="36.5" fill="#122033"/><rect x="286" y="102" width="36.5" height="36.5" fill="#122033"/><rect x="322" y="102" width="36.5" height="36.5" fill="#8c9be0"/><rect x="358" y="102" width="36.5" height="36.5" fill="#8c9be0"/><rect x="394" y="102" width="36.5" height="36.5" fill="#8c9be0"/><rect x="430" y="102" width="36.5" height="36.5" fill="#122033"/><rect x="250" y="138" width="36.5" height="36.5" fill="#122033"/><rect x="286" y="138" width="36.5" height="36.5" fill="#8c9be0"/><rect x="322" y="138" width="36.5" height="36.5" fill="#8c9be0"/><rect x="358" y="138" width="36.5" height="36.5" fill="#f5b544"/><rect x="394" y="138" width="36.5" height="36.5" fill="#4fb3a9"/><rect x="430" y="138" width="36.5" height="36.5" fill="#8c9be0"/><rect x="250" y="174" width="36.5" height="36.5" fill="#8c9be0"/><rect x="286" y="174" width="36.5" height="36.5" fill="#4fb3a9"/><rect x="322" y="174" width="36.5" height="36.5" fill="#f5b544"/><rect x="358" y="174" width="36.5" height="36.5" fill="#fbf3e7"/><rect x="394" y="174" width="36.5" height="36.5" fill="#fbf3e7"/><rect x="430" y="174" width="36.5" height="36.5" fill="#f5b544"/><rect x="250" y="210" width="36.5" height="36.5" fill="#8c9be0"/><rect x="286" y="210" width="36.5" height="36.5" fill="#4fb3a9"/><rect x="322" y="210" width="36.5" height="36.5" fill="#f5b544"/><rect x="358" y="210" width="36.5" height="36.5" fill="#f5b544"/><rect x="394" y="210" width="36.5" height="36.5" fill="#fbf3e7"/><rect x="430" y="210" width="36.5" height="36.5" fill="#4fb3a9"/><rect x="250" y="246" width="36.5" height="36.5" fill="#122033"/><rect x="286" y="246" width="36.5" height="36.5" fill="#122033"/><rect x="322" y="246" width="36.5" height="36.5" fill="#8c9be0"/><rect x="358" y="246" width="36.5" height="36.5" fill="#f5b544"/><rect x="394" y="246" width="36.5" height="36.5" fill="#4fb3a9"/><rect x="430" y="246" width="36.5" height="36.5" fill="#8c9be0"/><rect x="250" y="282" width="36.5" height="36.5" fill="#122033"/><rect x="286" y="282" width="36.5" height="36.5" fill="#122033"/><rect x="322" y="282" width="36.5" height="36.5" fill="#8c9be0"/><rect x="358" y="282" width="36.5" height="36.5" fill="#8c9be0"/><rect x="394" y="282" width="36.5" height="36.5" fill="#8c9be0"/><rect x="430" y="282" width="36.5" height="36.5" fill="#122033"/></svg>`,
+unclog:`<svg viewBox="0 0 480 480"><path d="M150 480L210 200h60l60 280z" fill="#122033"/><path d="M240 214v30M240 270v40M240 340v52M240 420v60" stroke="#fbf3e7" stroke-width="7"/><path d="M0 200h480" stroke="#122033" stroke-width="7"/><ellipse cx="206" cy="372" rx="38" ry="13" fill="#aab5ee"/><ellipse cx="284" cy="300" rx="24" ry="8" fill="#aab5ee"/><g class="flag"><path d="M206 366v-58M284 296v-44" stroke="#ee7f66" stroke-width="7"/><path d="M206 306h42l-12 15 12 15h-42zM284 250h32l-9 11 9 11h-32z" fill="#ee7f66"/></g><g class="fly"><path d="M240 122L190 330h100z" fill="#fbf3e7" opacity=".34"/><path d="M176 92h128" stroke="#122033" stroke-width="10"/><rect x="206" y="78" width="68" height="42" rx="14" fill="#122033"/><circle cx="240" cy="116" r="11" fill="#f5b544"/><ellipse class="prop" cx="176" cy="78" rx="42" ry="6" fill="#fbf3e7"/><ellipse class="prop" cx="304" cy="78" rx="42" ry="6" fill="#fbf3e7"/></g></svg>`,
+mind:`<svg viewBox="0 0 480 400"><g>${[0,1,2,3,4].map(i=>`<circle class="dot" cx="${326+i*64}" cy="232" r="10" fill="#aab5ee"/>`).join('')}</g><path d="M0 0H60V400H0z" fill="#122033"/><path d="M100 214a96 96 0 0 1 192 0z" fill="#fbf3e7"/><circle cx="220" cy="176" r="13" fill="#122033"/><path d="M290 160l56 48h-56z" fill="#f5b544"/><path class="jaw" d="M100 222H292A192 150 0 0 1 100 372z" fill="#4fb3a9"/><path d="M20 70l24-44 24 66 24-78 24 70 24-40 24 34c30 26 50-26 80-12s50 22 80 6 50-12 80 0 40 8 60 2" fill="none" stroke="#ee7f66" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
+cyber:`<svg viewBox="0 0 480 420"><rect x="20" y="50" width="380" height="300" rx="18" fill="#fbf3e7"/><path d="M20 98V68a18 18 0 0 1 18-18h344a18 18 0 0 1 18 18v30z" fill="#122033"/><circle cx="48" cy="74" r="8" fill="#ee7f66"/><circle cx="74" cy="74" r="8" fill="#f5b544"/><circle cx="100" cy="74" r="8" fill="#4fb3a9"/><path d="M130 206v-22a42 42 0 0 1 84 0v22" fill="none" stroke="#122033" stroke-width="15"/><rect x="108" y="204" width="128" height="104" rx="14" fill="#122033"/><circle cx="172" cy="246" r="13" fill="#f5b544"/><path d="M172 250v28" stroke="#f5b544" stroke-width="10"/><circle cx="318" cy="260" r="28" fill="#f5b544"/><circle cx="292" cy="148" r="16" fill="#f5b544"/><circle cx="66" cy="300" r="14" fill="#f5b544"/><g class="peck"><path d="M392 236a58 58 0 0 1 116 0v150a150 150 0 0 1-116-146z" fill="#122033"/><path d="M394 190L334 238H394Z" fill="#ee7f66"/><circle cx="430" cy="216" r="10" fill="#fbf3e7"/></g></svg>`,
+pin:`<svg viewBox="0 0 480 440"><g transform="rotate(42 240 230)" fill="none" stroke="#f5b544" stroke-width="15" stroke-linecap="round"><path d="M214 440V60a26 26 0 0 1 52 0V440"/></g><circle cx="236" cy="236" r="138" fill="#122033"/><path d="M150 270a92 92 0 1 1 176 0M186 262a54 54 0 1 1 100 4M104 262a140 140 0 0 0 62 82" fill="none" stroke="#8c9be0" stroke-width="7" stroke-linecap="round"/><g transform="translate(362 96)"><path transform="rotate(0)" d="M0 0C-36-24-26-78 0-82 26-78 36-24 0 0Z" fill="#ee7f66"/><path transform="rotate(60)" d="M0 0C-36-24-26-78 0-82 26-78 36-24 0 0Z" fill="#fbf3e7"/><path transform="rotate(120)" d="M0 0C-36-24-26-78 0-82 26-78 36-24 0 0Z" fill="#ee7f66"/><path transform="rotate(180)" d="M0 0C-36-24-26-78 0-82 26-78 36-24 0 0Z" fill="#fbf3e7"/><path transform="rotate(240)" d="M0 0C-36-24-26-78 0-82 26-78 36-24 0 0Z" fill="#ee7f66"/><path transform="rotate(300)" d="M0 0C-36-24-26-78 0-82 26-78 36-24 0 0Z" fill="#fbf3e7"/><circle r="21" fill="#f5b544"/></g></svg>`};
+const P={
+scal:{b:'#ee7f66',c:'#122033',t:'ScalNet7',o:'It looks for early signs of schizophrenia in brain signals.',x:'Schizophrenia is easier to treat when it’s caught early, but the first signs are hard for anyone to see. We took EEG recordings from teenagers, turned the signals into images and trained a seven-layer neural network to tell the ones with symptoms from the ones without. We kept it small on purpose so it could be used out in the field. This was also my final-year engineering project.',s:'94.4 percent accuracy in testing.',l:[['See the code',G+'Scalnet7']]},
+unclog:{b:'#4fb3a9',c:'#122033',t:'UnClog',o:'It spots a flooded road before it floods.',x:'Uneven roads collect water, and one good downpour can bring traffic to a stop. UnClog sends a drone over the spots that have caused trouble before and uses computer vision to pick out where water is likely to collect. The city gets a list of places to watch ahead of time.',s:'Granted an Australian innovation patent in 2021 (since lapsed).',l:[['View the patent record','http://pericles.ipaustralia.gov.au/ols/auspat/applicationDetails.do?applicationNo=2021106405']]},
+mind:{b:'#122033',c:'#fbf3e7',t:'MindGame',o:'A game that adjusts itself to calm you down.',x:'Working with brain signals on ScalNet7 made us wonder what else they could do. MindGame brings ideas from cognitive behavioral therapy into a simple maze game. It reads how the player is doing through EEG sensors and changes the difficulty as they go, with the goal of easing anxiety.',s:'Paused in August 2022. Back in progress now.',l:[]},
+cyber:{b:'#f5b544',c:'#122033',t:'Cybernation',o:'A website you’re supposed to break into.',x:'Learning security usually means jumping between a dozen sources. Cybernation put the basics in one place that a beginner could get through in an afternoon. Then it gave them a site full of holes to practice on.',s:'Online from 2020 to 2022, with more than 100 users.',l:[['See the code',G+'The-Cybernation-Project---Teach-yourself-cybersecurity']]},
+pin:{b:'#aab5ee',c:'#122033',t:'PINACC',o:'A hairpin that doubles as self-defense.',x:'We wanted something a person could wear every day and never think about until they needed it. So we designed a safety device that looks like an ordinary hairpin and spent a year working on it.',s:'Published in India’s patent journal in October 2020.',l:[]}};
+const d=$('d'),calm=matchMedia('(prefers-reduced-motion: reduce)');let at=[0,0];
+const order=['scal','mind','unclog','cyber','pin'];
+const fill=k=>{const p=P[k];d.style.setProperty('--b',p.b);d.style.setProperty('--c',p.c);$('da').innerHTML=art[k];$('dt').textContent=p.t;$('do').textContent=p.o;$('dx').textContent=p.x;$('ds').textContent=p.s;
+ const n=order[(order.indexOf(k)+1)%5];
+ $('db').innerHTML=p.l.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')+`<button data-n="${n}">Next: ${P[n].t}</button>`;d.scrollTop=0};
+const grow=()=>calm.matches||d.animate([{clipPath:`circle(0px at ${at[0]}px ${at[1]}px)`},{clipPath:`circle(150vmax at ${at[0]}px ${at[1]}px)`}],{duration:620,easing:'cubic-bezier(.5,0,.2,1)'});
+const go=(k,e)=>{const r=e.currentTarget.getBoundingClientRect();at=[r.left+r.width/2,r.top+r.height/2];fill(k);d.showModal();grow()};
+const shut=()=>{if(calm.matches)return d.close();d.animate([{clipPath:`circle(150vmax at ${at[0]}px ${at[1]}px)`},{clipPath:`circle(0px at ${at[0]}px ${at[1]}px)`}],{duration:420,easing:'ease-in',fill:'forwards'}).finished.then(a=>{d.close();a.cancel()})};
+$('x').onclick=shut;d.addEventListener('cancel',e=>{e.preventDefault();shut()});
+$('db').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;fill(b.dataset.n);calm.matches||d.animate([{opacity:.2},{opacity:1}],{duration:260});$('x').focus()});
+document.querySelectorAll('#nest [data-p]').forEach(n=>{const k=n.dataset.p,set=o=>document.querySelectorAll(`#nest [data-p="${k}"]`).forEach(m=>m.classList.toggle('hi',o));
+ n.addEventListener('click',e=>go(k,e));n.addEventListener('pointerenter',()=>set(1));n.addEventListener('pointerleave',()=>set(0));n.addEventListener('focus',()=>set(1));n.addEventListener('blur',()=>set(0))});
+const foot='<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 64V34M30 38V6M30 38L8 14M30 38L52 14" fill="none" stroke="#122033" stroke-width="7" stroke-linecap="round"/></svg>';
+const pause='<svg class="ps" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="35" fill="#122033"/><path d="M26 21v28M44 21v28" stroke="#f5b544" stroke-width="8" stroke-linecap="round"/></svg>';
+$('walk').innerHTML=[["October 2020", "PINACC gets published", "We’d been working on a self-defense hairpin since 2019. This was the month India’s patent journal published our application."], ["August 2021", "UnClog gets its patent", "We’d been building a system that sends out a drone to find where roads are likely to flood. It was granted an Australian patent, which has since lapsed."], ["August 2021", "We teach an algorithm to match colleges", "We were experimenting with clustering, which lets an algorithm sort things into groups on its own. US colleges turned out to be a great way to use it. A student could start with a school they loved and find others like it. We presented the work at FTSE 2021 and published it with IGI Global."], ["November 2021", "Our college asks how we got here", "Most software engineering careers follow a straight line. We were students running our own lab and pitching to funders, so our college invited us to give a talk on unusual tech careers."], ["December 2021", "A side trip into sensor networks", "Sensors out in the field run on small batteries. We worked on a way of passing data between them that uses less power and presented it at MIDAS 2021."], ["February 2022", "Our neuromarketing paper wins Best Paper", "We wanted to know if the look of a movie poster can sway you without you noticing. People rated posters on a web app we built. Then we used AI to restyle the posters in the look each person leaned toward and asked them to rate again. The bias was real, and the paper won Best Paper in its track at IEMIS 2022."], ["Spring 2022", "ScalNet7 reads brain signals", "For our final-year project we trained a neural network to look for early signs of schizophrenia in EEG recordings from teenagers. It reached 94.4 percent accuracy in testing."], ["Until August 2022", "MindGame starts, then stops", "All that time with EEG gave us our last idea, a game that responds to your brain. We were still working on it when we had to press pause."]].map((w,i,a)=>`<li><div><time>${w[0]}</time><b>${w[1]}</b><span>${w[2]}</span></div>${i==a.length-1?pause:foot}</li>`).join('');
+</script>
+</body>
+</html>
